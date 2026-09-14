@@ -25,6 +25,15 @@ mvn verify
 
 This also generates a JaCoCo coverage report at `target/site/jacoco/index.html`.
 
+## Visual editor demo
+
+This 20-second walkthrough creates a Bell state in the browser editor: it adds
+`H` to qubit 0, connects a `CNOT` to qubit 1, runs the circuit, then shows the
+equal `|00⟩` and `|11⟩` outcome probabilities produced by the local WASM
+simulator.
+
+![Animated walkthrough of the visual editor: it adds H to qubit 0, connects a CNOT to qubit 1, runs the circuit, and shows 50 percent probability for the 00 and 11 outcomes.](assets/visual-editor-bell-demo.gif)
+
 ## Your first program
 
 ```java
