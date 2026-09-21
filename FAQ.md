@@ -6,8 +6,35 @@
 **Why isn't there an enforced code-coverage threshold?**
 Coverage is tracked and visible (badge + SonarCloud dashboard) but not gating, so it doesn't block contributions while the test suite is still maturing. See [CI and Quality](CI-and-Quality).
 
-**Why does Grover search have a much lower qubit ceiling than a plain register?**
-`Algorithm.search` builds a dense `2^n x 2^n` oracle matrix, unlike the rest of the simulator, which applies gates directly to the state vector. This is tracked in [issue #15](https://github.com/aitan75/jqapi/issues/15). See [Architecture](Architecture).
+**Does Grover search still build a dense oracle matrix?**
+No. Since 1.1.0 it applies phase flips and diffusion in place with `O(2^n)`
+memory. The default search limit remains 12 qubits; older dense-oracle benchmark
+numbers are historical. See [Architecture](Architecture).
+
+**Do I need Java to run the browser editor?**
+No. The committed simulator runs in the browser. Use Node.js 20.19+ or 22.12+
+and npm for development/builds. Java is needed only for JVM usage or rebuilding
+the engine; TeaVM requires JDK 21 exactly.
+
+**Is the browser engine WebAssembly?**
+The module is named `jqapi-wasm`, but the configured TeaVM target is currently
+JavaScript, packaged as an ES2015 module.
+
+**Why do sampled counts differ from displayed probabilities?**
+Repeated shots are **Unreleased**, available on current `main`. Counts fluctuate
+statistically. For circuits containing measurement/reset, the amplitude panel
+also describes one execution's branch, while sampling re-executes the entire
+circuit independently. See [Browser Editor](Browser-Editor).
+
+**Can I edit every Java circuit in the browser?**
+The UI supports 1–8 qubits, custom 2×2 matrices, and multi-controlled X with one
+target. Java supports more general custom operators. Preserve original specs
+when working outside the editor subset or when editable gate metadata matters.
+
+**Why does the checkout still say 1.1.0 when it has newer features?**
+`main` has post-release changes under the same Maven version until the next
+version bump. Use `v1.1.0` for published behavior and the
+[changelog](https://github.com/aitan75/jqapi/blob/main/CHANGELOG.md) for Unreleased changes.
 
 **How do I report a bug or request a feature?**
 Open an issue following the guidelines on the [Contributing](Contributing) page — every issue needs a matching type, title prefix, and label.

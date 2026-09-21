@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [Browser Editor](Browser-Editor)
 - [API Reference](API-Reference)
 - [User Manual](User-Manual)
 - [Architecture](Architecture)

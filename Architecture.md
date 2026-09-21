@@ -2,20 +2,46 @@
 
 A short internal-design overview. For usage, see the [API Reference](API-Reference).
 
+## Three layers in 1.1.0
+
+| Layer | Responsibility |
+|-------|----------------|
+| `org.aitan:jqapi` | Java 21 simulator, native complex math, gates, algorithms, `CircuitSpec`, JSON, and ASCII rendering. No runtime dependencies. |
+| `jqapi-wasm` | TeaVM 0.12 bridge compiled under JDK 21. Its current output is an ES2015 JavaScript module, not a `.wasm` binary. |
+| `jqapi-web` | React/TypeScript/Vite/Konva circuit editor with a bundled simulator; no backend. |
+
 ## Core types
 
 - **`Circuit`** — a sequence of `CircuitLevel`s, each holding one or more gates. Accepts a `JQAPIConfig` to bound the maximum number of qubits.
 - **`QuantumRegister`** — holds the `2^n`-amplitude state vector for `n` qubits. Also accepts a `JQAPIConfig`, mirroring `Circuit`.
 - **`LocalSimulator`** (`QuantumSimulator` implementation) — executes a `Circuit` against a `QuantumRegister` by applying each gate's operator directly to the state vector, level by level.
-- **`JQAPIConfig`** — bounds resource usage (`maxQubits`, `maxSearchQubits`) to protect against the exponential (`2^n`) memory growth of state vectors. Configurable per-instance or via JVM system properties; out-of-range configuration throws `JQApiLimitException`.
+- **`JQAPIConfig`** — bounds resource usage (defaults: 24 circuit/register qubits, 12 search qubits; hard cap 30) and configures parallel gate updates. Explicit invalid limits throw `JQApiLimitException`; invalid numeric JVM properties fall back to defaults. The browser editor separately limits circuits to 8 qubits.
+- **`CircuitSpec`** — immutable circuit metadata shared by JSON, the renderer, and the editor. `CircuitSpecs.toCircuit` reconstructs runtime gates; `toSpec` reflects runtime circuits with some metadata loss for parametric and multi-controlled gates. Preserve the original spec for editable save/load.
 
 ## Why gates apply directly to the state vector
 
 Building the full `2^n x 2^n` operator matrix for a circuit level would itself cost `O(4^n)` memory, defeating the purpose of bounding `n`. Instead, `LocalSimulator` applies each gate's effect directly to the `2^n`-sized state vector, so a 20-qubit circuit runs in a few seconds instead of exhausting memory. This also means gates can act on arbitrary, non-adjacent qubits without materializing a larger matrix.
 
-## Where the exception is: Grover search
+## Grover search
 
-`Algorithm.search` (Grover search) currently *does* build a dense `2^n x 2^n` oracle matrix, so its practical qubit ceiling is much lower than a plain register's (see the [measured ceilings](https://github.com/aitan75/jqapi/blob/main/README.md#measured-ceilings-benchmark) in the README). This is tracked in [issue #15](https://github.com/aitan75/jqapi/issues/15).
+Since 1.1.0, `Algorithm.search` marks matching indexes in a boolean array and
+applies phase flips and diffusion directly to the state vector, using `O(2^n)`
+memory. Issue #15 is implemented. The default 12-qubit search limit remains;
+older dense-oracle benchmark results are historical, not current ceilings.
+Search verifies measured candidates and retries up to 10 times. Multiple matches
+do not guarantee the first item in list order.
+
+## Execution and interchange
+
+Java gate updates may parallelize independent amplitude groups, while gate and
+level order remains sequential. The TeaVM bridge uses `JQAPIConfig.sequential(24)`
+to exclude parallel streams and `ForkJoinPool` from compilation.
+
+`run(specJson)` returns amplitudes from one execution. **Unreleased:**
+`sample(specJson, shots)` returns a histogram from 1–10,000 independently
+initialized executions. Measurement/reset run afresh for every shot. Both
+exports use stable error codes translated by the editor. `CircuitSpec` format
+version remains `1`; shot count is a separate execution setting.
 
 ## Conventions
 

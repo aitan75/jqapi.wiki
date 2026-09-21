@@ -12,6 +12,23 @@ A [scheduled NVD cache warm-up workflow](https://github.com/aitan75/jqapi/action
 
 ## Quality gates
 
+The [Web editor workflow](https://github.com/aitan75/jqapi/actions/workflows/web.yml)
+uses JDK 21 and Node 22, installs the current core, rebuilds/copies the TeaVM
+bridge, and runs oxlint, Vitest, the TypeScript/Vite production build, and
+Playwright with Chromium. It also scans the npm lockfile with OSV; Socket runs
+when its API token is available. On current `main`, rebuilt bridge validation
+uses tests rather than byte-for-byte comparison, because TeaVM synthetic names
+can differ by platform.
+
+[Gitleaks](https://github.com/aitan75/jqapi/actions/workflows/gitleaks.yml) scans
+Git history for secrets on pushes and pull requests.
+[Workflow lint](https://github.com/aitan75/jqapi/actions/workflows/lint-workflows.yml)
+runs actionlint and zizmor when workflow files change.
+
+Maven also verifies artifact checksums using the committed trusted-checksum
+lockfile. Missing entries are allowed (`failIfMissing=false`); this is not a
+complete allowlist. See [build integrity](https://github.com/aitan75/jqapi/blob/main/docs/manual/build-integrity.md).
+
 - There is currently **no enforced coverage threshold** — coverage is tracked and visible via the badge and SonarCloud, not gating.
 - OWASP Dependency-Check is visibility-only (non-blocking); CVSS ≥ 7 findings are reported but don't fail the build.
 - All GitHub Actions are pinned to a commit SHA (not a floating tag) for supply-chain integrity.

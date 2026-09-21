@@ -1,12 +1,21 @@
 # jqapi Wiki
 
-**jqapi** is a Java library for building and simulating quantum-computing circuits with a local state-vector simulator — no quantum hardware or cloud account required.
+**jqapi** is a Java 21 library and browser circuit editor for building and
+simulating quantum circuits locally, without quantum hardware or a cloud account.
 
-This Wiki is a starting point for newcomers. The versioned reference documentation (API reference, user manual) lives in the repository itself under `docs/`, linked from here — nothing is duplicated between the two.
+The latest published release is [1.1.0](https://github.com/aitan75/jqapi/releases/tag/v1.1.0),
+published September 16, 2026. It adds the browser editor, TeaVM JavaScript bridge,
+`CircuitSpec` JSON, ASCII diagrams, and in-place Grover search. The wiki also
+describes current `main`; post-release features are marked **Unreleased**.
+See the [changelog](https://github.com/aitan75/jqapi/blob/main/CHANGELOG.md).
+
+This wiki provides an overview and quick starts. The detailed API reference and
+user manual are versioned alongside the code under `docs/`.
 
 ## Where to go next
 
 - **New to jqapi?** → [Getting Started](Getting-Started)
+- **Drawing circuits in your browser?** → [Browser Editor](Browser-Editor)
 - **Building against the library?** → [API Reference](API-Reference)
 - **Learning the concepts?** → [User Manual](User-Manual)
 - **Curious how it's built internally?** → [Architecture](Architecture)
