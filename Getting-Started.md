@@ -2,11 +2,11 @@
 
 ## Requirements
 
-- Java 21+
+- Java 25+
 - Maven 3.9+
 
 For the browser editor alone, use Node.js 20.19+ or 22.12+ and npm; no Java is
-needed. Rebuilding the engine requires JDK **21 exactly**, Maven, and Node.js for
+needed. Rebuilding the engine requires JDK **25 exactly** (TeaVM 0.15), Maven, and Node.js for
 the bridge cross-check tests.
 
 (See the [repository README](https://github.com/aitan75/jqapi#requirements) for the up-to-date list.)
@@ -14,13 +14,13 @@ the bridge cross-check tests.
 ## Clone and build
 
 ```bash
-git clone --branch v1.1.0 https://github.com/aitan75/jqapi.git
+git clone --branch v1.1.1 https://github.com/aitan75/jqapi.git
 cd jqapi
 mvn clean install
 ```
 
 This installs the published release into your local Maven repository and produces
-`target/jqapi-1.1.0.jar`. Omit `--branch v1.1.0` to use current `main`, including
+`target/jqapi-1.1.1.jar`. Omit `--branch v1.1.1` to use current `main`, including
 Unreleased changes. Both currently use the same Maven coordinates; installing
 `main` replaces your locally installed release artifact.
 
@@ -28,7 +28,7 @@ Unreleased changes. Both currently use the same Maven coordinates; installing
 <dependency>
     <groupId>org.aitan</groupId>
     <artifactId>jqapi</artifactId>
-    <version>1.1.0</version>
+    <version>1.1.1</version>
 </dependency>
 ```
 
@@ -54,16 +54,16 @@ See [Browser Editor](Browser-Editor) for the gate palette, save/load, and result
 mvn verify
 ```
 
-This also generates a JaCoCo coverage report at `target/site/jacoco/index.html`.
+This also generates a JaCoCo coverage report at `target/site/jacoco/index.html`
+and fails if instruction, branch, or line coverage drops below 80%.
 
 ## Visual editor demo
 
 This 20-second walkthrough creates a Bell state in the browser editor: it adds
-`H` to qubit 0, connects a `CNOT` to qubit 1, runs the circuit, then shows the
-equal `|00⟩` and `|11⟩` outcome probabilities produced by the local browser
-simulator.
+`H` to qubit 0, connects a `CNOT` to qubit 1, sets 1,000 shots, runs the circuit,
+then shows the equal `|00⟩` and `|11⟩` probabilities next to the observed counts.
 
-![Animated walkthrough of the visual editor: it adds H to qubit 0, connects a CNOT to qubit 1, runs the circuit, and shows 50 percent probability for the 00 and 11 outcomes.](assets/visual-editor-bell-demo.gif)
+![Animated walkthrough of jqapi studio: it places H on qubit 0 and a CNOT from qubit 0 to qubit 1, sets 1000 shots, runs the circuit, and shows 50 percent probability for 00 and 11 alongside observed counts of about 500 each.](assets/visual-editor-bell-demo.gif)
 
 ## Your first program
 

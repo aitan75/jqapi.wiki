@@ -17,8 +17,8 @@ Contribution guidelines live in the repository README, next to the code they gov
 
 ## Before submitting
 
-- Core: run `mvn -B verify`.
-- Bridge: install the core and rebuild with JDK 21, then copy the generated
+- Core: run `mvn -B verify` (includes the 80% JaCoCo coverage gate).
+- Bridge: install the core and rebuild with JDK 25 (exactly), then copy the generated
   asset into the editor. Never edit `jqapi-web/src/wasm/jqapi.js` manually.
 - Web: run lint, unit tests, the production build, and Playwright from `jqapi-web/`.
 - Update the API/manual and changelog for behavior changes. Keep Unreleased
